@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FareEdgeCaseTest {
-
+/* 5 */
     @Test
     void testFareForAllVehicleTypes() {
         FareCalculator calculator = new BaseFareCalculator();
