@@ -21,6 +21,8 @@ try {
     [IO.File]::WriteAllLines((Join-Path $buildRoot 'sources.txt'), [string[]]$sources, $encoding)
     & $compiler --release 17 -encoding UTF-8 -d 'target/manual/classes' '@target/manual/sources.txt'
     if ($LASTEXITCODE -ne 0) { throw 'Main compilation failed.' }
+    Get-ChildItem -LiteralPath 'src\main\resources' -Force |
+        Copy-Item -Destination 'target\manual\classes' -Recurse -Force
     $tests = Get-ChildItem -LiteralPath 'src\test\java' -Recurse -Filter '*.java' | ForEach-Object { '"' + $_.FullName.Replace('\','/') + '"' }
     [IO.File]::WriteAllLines((Join-Path $buildRoot 'tests.txt'), [string[]]$tests, $encoding)
     & $compiler --release 17 -encoding UTF-8 -cp 'target/manual/classes;lib/*;test-lib/*' -d 'target/manual/test-classes' '@target/manual/tests.txt'

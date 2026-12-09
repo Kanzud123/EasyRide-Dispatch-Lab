@@ -48,7 +48,9 @@ final class TripsPage extends AppPage {
         });
         cancel = button("Cancel request", () -> change(context.service()::cancel));
         receipt = button("Save receipt", () -> { String id = requireTrip().id(); context.run(() -> context.service().receipt(id), context::reportSaved); });
-        JPanel riderActions = row(cancel, new JLabel("Pay with"), method, new JLabel("bKash/Upay no."), number, complete);
+        JLabel payWith = new JLabel("Pay with", Pictures.scaled(Pictures.WALLET_ICON, 22), SwingConstants.LEADING);
+        payWith.setLabelFor(method);
+        JPanel riderActions = row(cancel, payWith, method, new JLabel("bKash/Upay no."), number, complete);
         riderActions.setVisible(context.operator().role() == Role.RIDER);
         JPanel driverActions = row(accept, new JLabel("Accepting starts your journey to the pickup stop."));
         driverActions.setVisible(context.operator().role() == Role.DRIVER);

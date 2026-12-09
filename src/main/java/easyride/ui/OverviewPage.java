@@ -16,12 +16,18 @@ final class OverviewPage extends AppPage {
         JPanel metrics = new JPanel(new GridLayout(1, 4, 14, 0)); metrics.setOpaque(false);
         metrics.add(metric("Drivers ready", ready)); metrics.add(metric("Active trips", active));
         metrics.add(metric("Completed", completed)); metrics.add(metric("Payments received", revenue));
-        body.add(metrics, BorderLayout.NORTH);
+        JPanel banner = Pictures.illustration(Pictures.DASHBOARD_BANNER, 124);
+        banner.getAccessibleContext().setAccessibleName("Taxi and route markers");
+        JTextArea intro = Theme.textArea(); intro.setColumns(24);
+        intro.setText("Register riders under Riders and link existing drivers to a login under Fleet. Riders request and pay for trips. The assigned driver accepts each request.");
+        JPanel welcome = new JPanel(new BorderLayout(8, 0)); welcome.setBackground(Color.WHITE);
+        welcome.add(banner, BorderLayout.CENTER); welcome.add(intro, BorderLayout.EAST);
+        JPanel summary = new JPanel(new BorderLayout(0, 12)); summary.setOpaque(false);
+        summary.add(welcome, BorderLayout.NORTH); summary.add(metrics, BorderLayout.SOUTH);
+        body.add(summary, BorderLayout.NORTH);
         JPanel center = new JPanel(new BorderLayout(0, 14)); center.setOpaque(false);
         center.add(row(Theme.primary(button("Open trip history", () -> context.navigate(PageId.TRIPS)))), BorderLayout.NORTH);
         center.add(new JScrollPane(Theme.table(recent)), BorderLayout.CENTER); body.add(center, BorderLayout.CENTER);
-        JTextArea intro = Theme.textArea(); intro.setText("Register riders under Riders and link existing drivers to a login under Fleet. Riders request and pay for trips. The assigned driver accepts each request.");
-        intro.setRows(4); body.add(intro, BorderLayout.SOUTH);
     }
     private JPanel metric(String title, JLabel value) {
         JPanel p = new JPanel(new GridLayout(2, 1, 0, 10)); p.setBackground(Color.WHITE);

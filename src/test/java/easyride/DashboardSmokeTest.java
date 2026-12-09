@@ -14,6 +14,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.nio.file.*;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.*;
 import java.util.stream.Stream;
@@ -71,6 +72,15 @@ class DashboardSmokeTest {
             ImageIO.write(image, "png", folder.resolve(name + ".png").toFile()); return null;
         });
     }
+    @Test void artworkIsReadableFromTheRuntimeClasspath() throws Exception {
+        for (String name : List.of("app-logo.png", "sidebar-logo.png", "login-bg.jpg", "dashboard-banner.jpg",
+                "map-preview.png", "driver-avatar.png", "car-icon.png", "wallet-icon.png")) {
+            try (var stream = EasyRideWindow.class.getResourceAsStream("/" + name)) {
+                assertNotNull(stream, name);
+                assertNotNull(ImageIO.read(stream), name);
+            }
+        }
+    }
     @Test void accountLoginLinkedPagesPaymentAndLogoutWorkTogether() throws Exception {
         assumeFalse(GraphicsEnvironment.isHeadless(), "Requires a graphical session.");
         Path db = dir.resolve("ui.db"); var core = TestSupport.service(db); var database = new SqliteDatabase(db);
@@ -107,7 +117,7 @@ class DashboardSmokeTest {
             input(frame, "Driver username", "test-driver"); input(frame, "Driver password", PASSWORD);
             click(frame, "Sign in as driver");
             await(() -> frame.activePage().equals(Optional.of(PageId.TRIPS)) && button(frame, "Log out").isEnabled());
-            selectFirstRow(frame); click(frame, "Accept trip");
+            selectFirstRow(frame); capture(frame, "driver-requests"); click(frame, "Accept trip");
             await(() -> textVisible(frame, "ACCEPT -> EN_ROUTE") && !button(frame, "Accept trip").isEnabled());
             click(frame, "Log out"); input(frame, "Username", "kanzud"); input(frame, "Password", PASSWORD); click(frame, "Sign in");
             await(() -> frame.activePage().equals(Optional.of(PageId.BOOKING)) && button(frame, "Trips & history").isEnabled());

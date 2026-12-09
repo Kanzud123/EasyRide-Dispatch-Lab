@@ -51,7 +51,8 @@ final class WorkspacePanel extends JPanel implements PageContext {
         pages.forEach((id, page) -> cards.add(page, id.name()));
         JPanel sidebar = new JPanel(new BorderLayout(0, 25)); sidebar.setBackground(Theme.NAVY);
         sidebar.setPreferredSize(new Dimension(215, 500)); sidebar.setBorder(new EmptyBorder(27, 16, 22, 16));
-        JLabel brand = new JLabel("EASYRIDE", Pictures.car(40), SwingConstants.LEFT); brand.setForeground(Color.WHITE); brand.setFont(new Font("SansSerif", Font.BOLD, 25));
+        JLabel brand = new JLabel("EASYRIDE", Pictures.scaled(Pictures.SIDEBAR_LOGO, 40), SwingConstants.LEFT);
+        brand.setForeground(Color.WHITE); brand.setFont(new Font("SansSerif", Font.BOLD, 25));
         sidebar.add(brand, BorderLayout.NORTH);
         JPanel menu = new JPanel(new GridLayout(0, 1, 0, 10)); menu.setOpaque(false);
         for (PageId id : allowed) {
@@ -64,7 +65,9 @@ final class WorkspacePanel extends JPanel implements PageContext {
         JLabel version = new JLabel("Corporate transport / 2.1"); version.setForeground(new Color(185, 211, 219)); sidebar.add(version, BorderLayout.SOUTH);
         add(sidebar, BorderLayout.WEST);
         JPanel header = new JPanel(new BorderLayout()); header.setBackground(Color.WHITE); header.setBorder(new EmptyBorder(15, 22, 15, 22));
-        JLabel account = new JLabel("Signed in as " + operator.displayName() + "  |  Role: " + operator.role(), Pictures.user(34), SwingConstants.LEFT);
+        Icon profile = Optional.of(operator.role()).filter(Role.DRIVER::equals)
+                .map(role -> Pictures.scaled(Pictures.DRIVER_AVATAR, 34)).orElseGet(() -> Pictures.user(34));
+        JLabel account = new JLabel("Signed in as " + operator.displayName() + "  |  Role: " + operator.role(), profile, SwingConstants.LEFT);
         account.setIconTextGap(10); account.setFont(new Font("SansSerif", Font.BOLD, 14)); header.add(account, BorderLayout.WEST);
         notice.setForeground(Theme.TEAL); notice.setHorizontalAlignment(SwingConstants.CENTER); header.add(notice, BorderLayout.CENTER);
         JPanel accountActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0)); accountActions.setOpaque(false);

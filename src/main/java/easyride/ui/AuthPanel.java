@@ -34,12 +34,15 @@ final class AuthPanel extends JPanel {
     private final UiTasks tasks = new UiTasks(this::setBusy, this::error);
     AuthPanel(AuthService auth, AuthMode mode, Consumer<Operator> signedIn) {
         super(new GridLayout(1, 2)); this.auth = auth; this.signedIn = signedIn; setName("authentication-pages");
-        JPanel brand = new JPanel(new GridBagLayout()); brand.setBackground(Theme.NAVY);
-        JPanel words = new JPanel(new GridLayout(0, 1, 0, 18)); words.setOpaque(false);
-        JLabel title = new JLabel("EASYRIDE"); title.setFont(new Font("SansSerif", Font.BOLD, 46)); title.setForeground(Color.WHITE);
-        JLabel intro = new JLabel("Your company transport workspace"); intro.setForeground(new Color(145, 224, 213)); intro.setFont(new Font("SansSerif", Font.PLAIN, 19));
-        JLabel detail = new JLabel("Plan a ride. Assign a driver. Keep the record."); detail.setForeground(Color.WHITE);
-        words.add(new JLabel(Pictures.car(150))); words.add(title); words.add(intro); words.add(detail); brand.add(words); add(brand);
+        JPanel brand = new JPanel(new BorderLayout()); brand.add(Pictures.loginBackground(), BorderLayout.CENTER);
+        JPanel identity = new JPanel(new BorderLayout(16, 0)); identity.setBackground(Theme.NAVY);
+        identity.setBorder(new EmptyBorder(18, 28, 18, 28));
+        identity.add(new JLabel(Pictures.scaled(Pictures.APP_LOGO, 58)), BorderLayout.WEST);
+        JPanel words = new JPanel(new GridLayout(2, 1)); words.setOpaque(false);
+        JLabel title = new JLabel("EASYRIDE"); title.setFont(new Font("SansSerif", Font.BOLD, 30)); title.setForeground(Color.WHITE);
+        JLabel intro = new JLabel("Your company transport workspace"); intro.setForeground(new Color(185, 211, 219));
+        words.add(title); words.add(intro); identity.add(words, BorderLayout.CENTER);
+        brand.add(identity, BorderLayout.SOUTH); add(brand);
         forms.setBackground(Theme.BACKGROUND); forms.add(loginForm(), AuthMode.LOGIN.name());
         forms.add(driverLoginForm(), AuthMode.DRIVER_LOGIN.name());
         JScrollPane signup = new JScrollPane(setupForm(), JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);

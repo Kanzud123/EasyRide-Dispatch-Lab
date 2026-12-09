@@ -1,14 +1,63 @@
 package easyride.ui;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.DoubleBinaryOperator;
 
-/** Car and user pictures drawn with Java 2D, so they stay sharp and need no image files. */
+/** Shared artwork loaded from the application classpath. */
 public final class Pictures {
+    static final BufferedImage APP_LOGO = read("app-logo.png");
+    static final BufferedImage SIDEBAR_LOGO = read("sidebar-logo.png");
+    static final BufferedImage DRIVER_AVATAR = read("driver-avatar.png");
+    static final BufferedImage WALLET_ICON = read("wallet-icon.png");
+    static final BufferedImage DASHBOARD_BANNER = read("dashboard-banner.jpg");
+    static final BufferedImage MAP_PREVIEW = read("map-preview.png");
+    private static final BufferedImage CAR = read("car-icon.png");
+    private static final BufferedImage LOGIN_BACKGROUND = read("login-bg.jpg");
+
     private Pictures() {}
-    /** Both pictures are drawn on a 100 x 100 canvas and scaled to the requested size. */
+    private static BufferedImage read(String filename) {
+        try (InputStream data = Objects.requireNonNull(Pictures.class.getResourceAsStream("/" + filename),
+                "Missing EasyRide image: " + filename)) {
+            return Objects.requireNonNull(ImageIO.read(data), "Unsupported EasyRide image: " + filename);
+        } catch (IOException ex) {
+            throw new UncheckedIOException("Cannot read EasyRide image: " + filename, ex);
+        }
+    }
+    static Icon scaled(BufferedImage source, int width) {
+        return new ImageIcon(source.getScaledInstance(width, -1, Image.SCALE_SMOOTH));
+    }
+    static JPanel loginBackground() { return imagePanel(LOGIN_BACKGROUND, 0, Math::max); }
+    static JPanel illustration(BufferedImage source, int preferredHeight) {
+        return imagePanel(source, preferredHeight, Math::min);
+    }
+    private static JPanel imagePanel(BufferedImage source, int preferredHeight, DoubleBinaryOperator scaleToArea) {
+        JPanel panel = new JPanel() {
+            @Override protected void paintComponent(Graphics graphics) {
+                super.paintComponent(graphics);
+                double scale = scaleToArea.applyAsDouble((double) getWidth() / source.getWidth(),
+                        (double) getHeight() / source.getHeight());
+                int width = (int) Math.round(source.getWidth() * scale);
+                int height = (int) Math.round(source.getHeight() * scale);
+                Graphics2D g = (Graphics2D) graphics.create();
+                try {
+                    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                    g.drawImage(source, (getWidth() - width) / 2, (getHeight() - height) / 2, width, height, this);
+                } finally { g.dispose(); }
+            }
+        };
+        panel.setPreferredSize(new Dimension(0, preferredHeight));
+        panel.setBackground(Color.WHITE);
+        return panel;
+    }
     private static Icon icon(int size, Consumer<Graphics2D> painter) {
         return new Icon() {
             public int getIconWidth() { return size; }
@@ -21,20 +70,7 @@ public final class Pictures {
             }
         };
     }
-    public static Icon car(int size) {
-        return icon(size, g -> {
-            g.setColor(new Color(255, 183, 3));
-            g.fillRoundRect(22, 22, 52, 36, 24, 24);
-            g.fillRoundRect(4, 43, 92, 30, 18, 18);
-            g.setColor(new Color(200, 232, 250));
-            g.fillRoundRect(29, 28, 18, 17, 7, 7); g.fillRoundRect(51, 28, 18, 17, 7, 7);
-            g.setColor(new Color(40, 48, 60));
-            g.fillOval(15, 60, 24, 24); g.fillOval(62, 60, 24, 24);
-            g.setColor(Color.LIGHT_GRAY);
-            g.fillOval(23, 68, 8, 8); g.fillOval(70, 68, 8, 8);
-            g.setColor(Color.WHITE); g.fillOval(87, 50, 8, 8);
-        });
-    }
+    public static Icon car(int width) { return scaled(CAR, width); }
     public static Icon user(int size) {
         return icon(size, g -> {
             g.setColor(Theme.TEAL); g.fillOval(0, 0, 100, 100);

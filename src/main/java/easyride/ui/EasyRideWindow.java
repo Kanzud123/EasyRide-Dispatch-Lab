@@ -20,6 +20,7 @@ public final class EasyRideWindow extends JFrame {
     public EasyRideWindow(AuthService auth, AuthMode mode, SessionManager sessions, Function<SessionHandle, DispatchOperations> factory) {
         this.sessions = sessions; dispatchFactory = factory; accounts = auth;
         setTitle("EasyRide 2.1 | Corporate transport workspace"); setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setIconImage(Pictures.APP_LOGO);
         setMinimumSize(new Dimension(1100, 720));
         Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         setSize(Math.min(1360, screen.width), Math.min(880, screen.height)); setLocationRelativeTo(null);

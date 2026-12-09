@@ -47,7 +47,7 @@ public final class Theme {
         t.setDefaultRenderer(Instant.class, new DefaultTableCellRenderer() {
             @Override protected void setValue(Object value) { setText(TIME.format((Instant) value)); }
         });
-        Pictures.decorate(t, "Driver", Pictures.car(26));
+        Pictures.decorate(t, "Driver", Pictures.scaled(Pictures.DRIVER_AVATAR, 26));
         Pictures.decorate(t, "Rider", Pictures.user(22));
         return t;
     }
