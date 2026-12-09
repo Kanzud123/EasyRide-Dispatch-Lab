@@ -1,40 +1,14 @@
 package easyride.fare;
 
-import easyride.domain.Money;
-import easyride.domain.VehicleType;
-
-public class BaseFareCalculator implements FareCalculator {
-
-    @Override
-    public Money calculateFare(double distanceKm, VehicleType vehicleType) {
-        if (distanceKm < 0) {
-            throw new IllegalArgumentException("Distance cannot be negative");
-        }
-
-        double baseFare;
-        double perKmRate;
-
-        switch (vehicleType) {
-            case BIKE -> {
-                baseFare = 30.0;
-                perKmRate = 12.0;
-            }
-            case CNG -> {
-                baseFare = 50.0;
-                perKmRate = 18.0;
-            }
-            case CAR -> {
-                baseFare = 80.0;
-                perKmRate = 25.0;
-            }
-            case MICRO -> {
-                baseFare = 120.0;
-                perKmRate = 35.0;
-            }
-            default -> throw new IllegalArgumentException("Unsupported vehicle type: " + vehicleType);
-        }
-
-        double total = baseFare + (distanceKm * perKmRate);
-        return Money.bdt(total);
+import easyride.domain.Checks;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+public final class BaseFareCalculator implements FareCalculator {
+    public FareQuote quote(BigDecimal distanceKm) {
+        Checks.require(distanceKm.compareTo(new BigDecimal("0.1")) >= 0
+                && distanceKm.compareTo(new BigDecimal("100")) <= 0, "Distance must be 0.1 to 100 km.");
+        long amount = distanceKm.multiply(new BigDecimal("3000")).setScale(0, RoundingMode.HALF_UP).longValueExact();
+        return new FareQuote(List.of(new FareLine(distanceKm.toPlainString() + " km x BDT 30", amount)));
     }
 }

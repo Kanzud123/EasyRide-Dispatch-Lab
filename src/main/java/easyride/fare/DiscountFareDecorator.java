@@ -1,26 +1,11 @@
 package easyride.fare;
 
-import easyride.domain.Money;
-import easyride.domain.VehicleType;
-import java.util.Objects;
-
-public class DiscountFareDecorator extends FareDecorator {
-    private final Money discountAmount;
-
-    public DiscountFareDecorator(FareCalculator wrapped, Money discountAmount) {
-        super(wrapped);
-        this.discountAmount = Objects.requireNonNull(discountAmount, "Discount amount cannot be null");
-        if (discountAmount.isNegative()) {
-            throw new IllegalArgumentException("Discount cannot be negative");
-        }
-    }
-
-    @Override
-    public Money calculateFare(double distanceKm, VehicleType vehicleType) {
-        Money currentFare = super.calculateFare(distanceKm, vehicleType);
-        if (!currentFare.isGreaterThanOrEqual(discountAmount)) {
-            return Money.zeroBdt();
-        }
-        return currentFare.subtract(discountAmount);
+import java.math.BigDecimal;
+public final class DiscountFareDecorator implements FareCalculator {
+    private final FareCalculator wrapped;
+    public DiscountFareDecorator(FareCalculator wrapped) { this.wrapped = wrapped; }
+    public FareQuote quote(BigDecimal km) {
+        FareQuote base = wrapped.quote(km);
+        return base.append(new FareLine("Promo (up to BDT 20)", -Math.min(2000, base.total().poisha())));
     }
 }

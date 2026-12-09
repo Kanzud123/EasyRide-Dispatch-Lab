@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#007377"/></marker></defs>
+<rect width="1000" height="340" rx="18" fill="#f1f5f9"/>
+<g fill="#132539"><rect x="35" y="100" width="210" height="90" rx="12"/><rect x="305" y="100" width="220" height="90" rx="12"/><rect x="595" y="100" width="350" height="90" rx="12"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="white" font-size="21"><text x="140" y="137">Swing dashboard</text><text x="140" y="166" font-size="16">presentation + workers</text><text x="415" y="137">RideService</text><text x="415" y="166" font-size="16">transactional use cases</text><text x="770" y="137">UnitOfWork + repository ports</text><text x="770" y="166" font-size="16">contracts</text></g>
+<g stroke="#007377" stroke-width="3" marker-end="url(#arrow)"><path d="M245 145H300"/><path d="M525 145H589"/><path d="M770 257V195"/><path d="M415 98V69"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#132539"><text x="415" y="44" font-size="20">Domain / Strategy / Decorator / State</text><text x="770" y="280" font-size="21">SQLite JDBC adapter</text><text x="770" y="307" font-size="15">implements ports; does not dictate use-case rules</text><text x="175" y="270" font-size="16">Main assembles dependencies.</text><text x="175" y="295" font-size="16">Core does not import Swing/JDBC.</text></g></svg>

@@ -1,0 +1,84 @@
+{
+  "release": "2.1.0",
+  "verified_on": "2026-11-09",
+  "jdk": "17.0.12",
+  "tests": 88,
+  "passed": 88,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "easyride.ArchitectureTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.951"
+    },
+    {
+      "name": "easyride.AuthenticationTest",
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "20.396"
+    },
+    {
+      "name": "easyride.DashboardSmokeTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "8.134"
+    },
+    {
+      "name": "easyride.ExportTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.571"
+    },
+    {
+      "name": "easyride.FareAndValidationTest",
+      "tests": "24",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.238"
+    },
+    {
+      "name": "easyride.LifecycleTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.034"
+    },
+    {
+      "name": "easyride.MatchingTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.011"
+    },
+    {
+      "name": "easyride.RideServiceIntegrationTest",
+      "tests": "18",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.343"
+    },
+    {
+      "name": "easyride.SessionAndMigrationTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.374"
+    }
+  ]
+}

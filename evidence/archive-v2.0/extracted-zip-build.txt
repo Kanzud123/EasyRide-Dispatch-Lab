@@ -1,0 +1,19 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+Test run finished after 9161 ms
+[        15 containers found      ]
+[         0 containers skipped    ]
+[        15 containers started    ]
+[         0 containers aborted    ]
+[        15 containers successful ]
+[         0 containers failed     ]
+[        67 tests found           ]
+[         0 tests skipped         ]
+[        67 tests started         ]
+[         0 tests aborted         ]
+[        67 tests successful      ]
+[         0 tests failed          ]
+
+BUILD PASSED. Run Run-EasyRide.cmd or use the IntelliJ Main configuration.
